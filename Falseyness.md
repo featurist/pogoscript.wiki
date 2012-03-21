@@ -12,11 +12,6 @@ In fact every language has a different notion of falseyness, which
 surprised me because having written plenty of code in plenty of
 languages, I thought I would have noticed this.
 
-Let's start with JavaScript, the language that got me wondering in the
-first place. It thinks that false, zero, null and undefined are all
-false. Zero I can see coming from C, the rest are Rubyish. But it also
-thinks an empty string is false, which is the odd one.
-
 I then looked into a number of other languages and found some
 surprising results. What I was looking for were values that would not pass as a true condition to an `if` statement/expression.
 
