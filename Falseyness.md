@@ -12,7 +12,7 @@ In fact every language has a different notion of falseyness, which
 surprised me because having written plenty of code in plenty of
 languages, I thought I would have noticed this.
 
-I then looked into a number of other languages and found some
+So I looked into a number of other languages and found some
 surprising results. What I was looking for were values that would not pass as a true condition to an `if` statement/expression.
 
 Lisp: `nil` and the empty list `()`, which are actually the same thing in Lisp. Lisp doesn't have a "false".
