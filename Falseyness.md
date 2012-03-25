@@ -25,8 +25,12 @@ Python: empty string `""`, `0`, `None` and empty string `[]`.
 
 C/C++: `NULL` and `FALSE` which are really just macros for `0`.
 
+Objective C: same as C/C++, but also defines `NO` as false.
+
 C# and Java: `false`. Not even `null` is allowed in an `if` statement.
 
 Go: `false`. Same as C# and Java.
 
-So given that all languages are a bit weird, and that PogoScript is running on JavaScript I think I'll stick to JavaScript semantics.
+Smalltalk: `false`.
+
+Personally I like Ruby's, it offers a nice cross between Smalltalk and Lisp. But given that some very popular languages are also weird, and that PogoScript is running on JavaScript I think I'll stick to JavaScript semantics.
