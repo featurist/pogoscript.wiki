@@ -5,8 +5,8 @@ when I was designing PogoScript I wondered if there would be an
 appetite for it being less strange.
 
 In particular, I thought Ruby had the nicest semantics for falseyness,
-that is, only nil and false itself were false and nothing else. This
-follows what I thought were Lisp semantics, but I would be corrected.
+that is, only nil and false itself were false and nothing else, which
+is the same as Lisp semantics, probably why I like them.
 
 In fact every language has a different notion of falseyness, which
 surprised me because having written plenty of code in plenty of
@@ -15,7 +15,7 @@ languages, I thought I would have noticed this.
 So I looked into a number of other languages and found some
 surprising results. What I was looking for were values that would not pass as a true condition to an `if` statement/expression.
 
-Lisp: `nil` and the empty list `()`, which are actually the same thing in Lisp. Lisp doesn't have a "false".
+Lisp: `#f`, `nil` and the empty list `()`, which are actually the same thing in Lisp. Lisp doesn't have a "false".
 
 JavaScript: empty string `""`, `0`, `null`, `undefined` and `false`.
 
