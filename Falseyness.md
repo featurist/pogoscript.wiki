@@ -5,8 +5,7 @@ when I was designing PogoScript I wondered if there would be an
 appetite for it being less strange.
 
 In particular, I thought Ruby had the nicest semantics for falseyness,
-that is, only nil and false itself were false and nothing else, which
-is the same as Scheme semantics, probably why I like them.
+that is, only nil and false itself were false and nothing else.
 
 In fact every language has a different notion of falseyness, which
 surprised me because having written plenty of code in plenty of
