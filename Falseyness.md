@@ -17,7 +17,7 @@ surprising results. What I was looking for were values that would not pass as a 
 
 Lisp: `nil` and the empty list `()`, which are actually the same thing in Lisp. Lisp doesn't have a "false".
 
-Scheme: `#f`, `nil`, `()`.
+Scheme: `#f`. Unlike Lisp, the empty list is not false, interestingly Scheme doesn't have a `nil`.
 
 JavaScript: empty string `""`, `0`, `null`, `undefined` and `false`.
 
