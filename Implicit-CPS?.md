@@ -1,4 +1,4 @@
-I've been wondering for a little while wether to have PogoScript generate fully CPS code for situations that would benefit from it. The situations I was thinking of were highly IO bound code, or code that would benefit from a [distributed parallelism][Parallelism].
+I've been wondering for a little while wether to have PogoScript generate fully CPS code for situations that would benefit from it. The situations I was thinking of were highly IO bound code, or code that would benefit from a [distributed parallelism](Parallelism).
 
 For example, we can make IO calls without having to worry about callbacks or funny async operators. Our code is back as it was in regular languages like C# or Ruby.
 
