@@ -9,3 +9,5 @@
 * [[String Functions]]
 * [[Parallelism]]
 * [[Named Operators]]
+* [[Macros]]
+* [[Async Calls]]
