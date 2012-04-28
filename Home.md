@@ -1,6 +1,6 @@
 ## Rationale
 
-* [[Implicit CPS%3F]]
+* [[Implicit CPS]]
 * [[Falseyness]]
 
 ## Proposals
