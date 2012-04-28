@@ -6,6 +6,6 @@
 ## Proposals
 
 * [Comprehensions](Comprehensions)
-* [String Functions](String Functions)
+* [String Functions](String-Functions)
 * [Parallelism](Parallelism)
-* [Named Operators](Named Operators)
+* [Named Operators](Named-Operators)
