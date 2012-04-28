@@ -5,7 +5,7 @@
 
 ## Proposals
 
-* [Comprehensions](Comprehensions)
+* [Comprehensions][Comprehensions]
 * [String Functions](String-Functions)
 * [Parallelism](Parallelism)
 * [Named Operators](Named-Operators)
