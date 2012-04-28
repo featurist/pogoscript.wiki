@@ -1,11 +1,11 @@
 ## Rationale
 
-* [Implicit CPS?](Implicit-CPS%3F)
-* [Falseyness](Falseyness)
+* [[Implicit CPS%3F]]
+* [[Falseyness]]
 
 ## Proposals
 
 * [[Comprehensions]]
-* [String Functions](String-Functions)
-* [Parallelism](Parallelism)
-* [Named Operators](Named-Operators)
+* [[String Functions]]
+* [[Parallelism]]
+* [[Named Operators]]
