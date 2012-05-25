@@ -30,28 +30,28 @@ Comprehensions can take on most list processing use-cases:
 
 * each
 
-        (console: log (x)) where (x <- [1, 2])
+        (console: log (x)) where (x = [1, 2])
 
 * map
 
-        (y) where (x <- [1, 2], y = x + 1)
+        (y) where (x = [1, 2], y = x + 1)
 
     Or
 
-        (x + 1) where (x <- [1, 2])
+        (x + 1) where (x = [1, 2])
 
 * filter
 
-        (x) where (x <- [1, 2], (x) is even)
+        (x) where (x = [1, 2], (x) is even)
 
 ## Given
 We'll also introduce the `given` macro, which is identical to the `where` macro, but the body is in a block, for example:
 
-    given (x <- [1, 2], (x) is even)
+    given (x = [1, 2], (x) is even)
         console: log (x)
 
 ## Ranges
 
-We can also allow ranges to be defined with the `<-` operator:
+We can also allow ranges to be defined with the `=` operator:
 
-    (x) where (x <- 5..10)
+    (x) where (x = 5..10)
