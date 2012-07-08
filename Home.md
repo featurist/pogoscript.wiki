@@ -1,3 +1,7 @@
+## Reference
+
+* [[Requiring PogoScripts]]
+
 ## Rationale
 
 * [[Implicit CPS]]
