@@ -22,7 +22,7 @@ JavaScript: empty string `""`, `0`, `null`, `undefined` and `false`.
 
 Ruby: `false` and `nil`.
 
-Python: empty string `""`, `0`, `None` and empty string `[]`.
+Python: empty string `""`, `0`, `False`, `None`, and empty collections (such as `[]` and `{}`).
 
 C/C++: `NULL` and `FALSE` which are really just macros for `0`.
 
