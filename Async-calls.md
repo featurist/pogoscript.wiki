@@ -61,23 +61,26 @@ When called synchronously, the call to `http.get '/user'` is also called synchro
 
 ## Rules [Proposal]
 
-1. When you use a `!` in a function or method, that function or method must be declared with a `!`.
-2. When you pass a block containing a `!` to a function or method, that function or method must be called with `!`.
+1. If a function or method contains code that makes async calls with `!`, then that function or method is also async. E.g.:
 
-Why these rules? This is a syntactic check to ensure that functions are called asynchronously all the way down. This rule would make it impossible to continue execution immediately after the asynchronous call had been made. For example, you would not be able to do this:
+        read stuff! () = read file! 'stuff.txt'
 
-    fs.read file (filename) @(error, contents)
-        process (contents)
-    
-    do stuff while file is loading ()
+    Is the same as
 
-Instead, we can introduce functions that allow for concurrent processing like the code above. For example, we could introduce `in parallel do`:
+        read stuff! () = read file! 'stuff.txt'
 
-    in parallel do!
-        fs.read file (filename)!
-    and
-        do stuff while file is loading ()
-    and
-        do still more stuff ()
+2. If a function or method is being called asynchronously, then any block argument is automatically made asynchronous and expects to be passed a callback, even if it makes no async calls. This makes it easy for the function to know that if it's being called asynchronously, then all of it's blocks can be called asynchronously - it doesn't have to guess which is async and which isn't. E.g.
 
-Which is a more explicit way to do the same thing, and also gives you a chance to do something after everything has finished.
+        time!
+            count to 1 million ()
+        then with duration @(d)
+            log duration (d) to database!
+
+    The blocks on lines 2 and 4 are taken as asynchronous blocks, even though only the block on line 4 is actually asynchronous. This means that `time then with duration` only has to assume that both blocks are asynchronous, and doesn't need to find out which is async is which isn't.
+
+3. If a function or method is being called synchronously (not asynchronously), with a block that does contain asynchronous code, then the block will still expect a callback argument. This is the implication of rule 1, functions or methods containing async code are async and should be called as such. The common use-case for this is in writing Mocha tests, which assumes that if a test accepts a callback, then it must be async:
+
+        describe 'some asynchronous foolery'
+            it 'makes an async call and actually works'
+                content = read file! 'stuff.txt'
+                content.should.equal "this is what's in stuff.txt"
