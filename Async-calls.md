@@ -2,13 +2,13 @@ Evented IO is definitely one of Javascript's greatest features, and especially i
 
 But it gets ugly pretty quick, so Pogoscript should introduce an operator for calling asynchronous functions, `!`. With this operator, functions can be called asynchronously but still behave as though the were synchronous functions. For example, reading text from a file in Node.js currently looks like this:
 
-    fs.read file 'afile.txt' 'utf-8' @(err, contents)
+    fs.read file ('afile.txt', 'utf-8') @(err, contents)
         console.log (contents)
 
 Whereas with the `!` operator it would look like this:
 
-    contents = fs.read file! 'afile.txt' 'utf-8'
-    console: log (contents)
+    contents = fs.read file! ('afile.txt', 'utf-8')
+    console.log (contents)
 
 ## Calling Convention
 
@@ -34,7 +34,7 @@ Is the same as:
     fs.read file (filename) {encoding 'utf-8'} @(err, contents)
         process (contents)
 
-This convention is widely used in Node.js, but there are lots of exceptions. Those functions should be wrapped to follow the standard convention if they want to be used with the `!` operator.
+This convention is widely used in Node.js, but there are lots of exceptions. Those functions should be wrapped to follow the standard convention if they want to be used with the `!` operator. Honestly, its easier for everybody that way.
 
 ## Exceptions
 
