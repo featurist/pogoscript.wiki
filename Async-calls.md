@@ -59,7 +59,7 @@ Or could be called synchronously:
 
 When called synchronously, the call to `http.get '/user'` is also called synchronously (with no callback.) Of course, this would only work if `http.get` could be called synchronously! This implies that we would need synchronous versions of all IO functions that would be called in this fashion, but for some applications this may be useful.
 
-## Rules [Proposal]
+## Rules
 
 1. If a function or method contains code that makes async calls with `!`, then that function or method is also async. E.g.:
 
