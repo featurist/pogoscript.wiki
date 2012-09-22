@@ -1,6 +1,7 @@
 ## Reference
 
 * [[Requiring PogoScripts]]
+* [[Async Calls]]
 
 ## Rationale
 
@@ -15,7 +16,6 @@
 * [[Parallelism]]
 * [[Named Operators]]
 * [[Macros]]
-* [[Async Calls]]
 
 ## Experiments
 
