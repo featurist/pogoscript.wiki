@@ -16,6 +16,7 @@
 * [[Parallelism]]
 * [[Named Operators]]
 * [[Macros]]
+* [[Definitions and Assignments]]
 
 ## Experiments
 
