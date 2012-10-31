@@ -23,4 +23,8 @@ There were probably dozens of styles I messed around with. I had even been [thin
 
     file-system (move-file-from: 'c:\temp\some-file.txt', to: 'c:\some-file.txt')
 
-Fortunately I settled on allowing spaces in the function or method name. The next task was to extend this concept into the multi-line control structures like try/catch/finally: could that just be a function too? How would the parser know to keep parsing the `catch` and then the `finally`?
+Fortunately I settled on allowing spaces in the function or method name. The next task was to extend this concept into the multi-line control structures like try/catch/finally: could that just be a function too? How would the parser know to keep parsing the `catch` and then the `finally`? Turns out it's not too hard, we just assume there not to be an empty line between the body and the `catch`. A slight compromise but worth it.
+
+So if this language was designed for macros, where are they?
+
+Good question. That's next on my agenda.
