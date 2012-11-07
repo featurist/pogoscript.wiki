@@ -2,6 +2,7 @@
 
 * [[Requiring PogoScripts]]
 * [[Async Calls]]
+* [[Async Rules]]
 
 ## Rationale
 
