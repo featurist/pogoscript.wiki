@@ -46,3 +46,11 @@ And unary operators are similar:
 Is the same as:
 
     succ (n)
+
+This even works for `return`, `new`, `throw`:
+
+    @return @new Date
+
+Or
+
+    @throw @new Error 'panic!'
