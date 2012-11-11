@@ -26,6 +26,8 @@
 <tr><td><code>~</code></td></tr>
 <tr><td><code>+</code></td></tr>
 <tr><td><code>-</code></td></tr>
+<tr><td><code>--</code></td></tr>
+<tr><td><code>++</code></td></tr>
 </tbody>
 </table>
 
