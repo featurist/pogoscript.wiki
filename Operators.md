@@ -28,3 +28,21 @@
 <tr><td><code>-</code></td></tr>
 </tbody>
 </table>
+
+## Custom Operators
+
+You can write your own operators, in fact, operators are just function calls. For example:
+
+    set1 @union set2
+
+Is the same as:
+
+    (set1) union (set2)
+
+And unary operators are similar:
+
+    @succ n
+
+Is the same as:
+
+    succ (n)
