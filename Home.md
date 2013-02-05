@@ -19,6 +19,7 @@
 * [[Named Operators]]
 * [[Macros]]
 * [[Definitions and Assignments]]
+* [[Member Accessor Operators]]
 
 ## Experiments
 
