@@ -58,3 +58,13 @@
             it 'makes an async call and actually works'
                 content = read file! 'stuff.txt'
                 content.should.equal "this is what's in stuff.txt"
+
+6. **If a function makes asynchronous calls it too must be called asynchronously.** Not much to explain here. But there is a way to call an async function synchronously and not wait for the result to come back:
+
+    send message! (m) =
+        ...
+
+Just pass an empty closure as the last argument, it will be called when it's done, but your code can continue to do other stuff immediately after the call.
+
+    send message (m, @{})
+    console.log 'not waiting for message to be sent, haha!'
