@@ -61,10 +61,10 @@
 
 6. **If a function makes asynchronous calls it too must be called asynchronously.** Not much to explain here. But there is a way to call an async function synchronously and not wait for the result to come back:
 
-    send message! (m) =
-        ...
+        send message! (m) =
+            ...
 
-Just pass an empty closure as the last argument, it will be called when it's done, but your code can continue to do other stuff immediately after the call.
+    Just pass an empty closure as the last argument, it will be called when it's done, but your code can continue to do other stuff immediately after the call.
 
-    send message (m, @{})
-    console.log 'not waiting for message to be sent, haha!'
+        send message (m, @{})
+        console.log 'not waiting for message to be sent, haha!'
