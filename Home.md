@@ -20,6 +20,7 @@
 * [[Macros]]
 * [[Definitions and Assignments]]
 * [[Member Accessor Operators]]
+* [[Delayed Execution]]
 
 ## Experiments
 
