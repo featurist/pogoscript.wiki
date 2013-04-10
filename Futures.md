@@ -32,9 +32,33 @@ Which could be shortened to:
 
 Pretty tidy!
 
+## Yielding Multiple Times
+
+Of course you should also be able to wait for a future multiple times, each time producing the same result (or indeed error!)
+
+    future page = http.get? (url)
+
+    ...
+
+    page1 = future page!
+    page2 = future page!
+
+## Catching Errors
+
+As usual with the async operator `!`, to catch errors you just wrap in `try catch`:
+
+    future page = http.get? (url)
+
+    try
+        page = future page!
+    catch (error)
+        console.log (error)
+
 ## Promises
 
 So why not common js promises? There is no good reason not to use promises, they're a powerful and elegant solution for asynchronous IO in regular JS code. But pogoscript is more than that so we don't need them, the `!` and `?` operators do just about all that promises do and make it all easier. But why not use them under the hood? Well again, no good reason. Pogoscript was originally designed to make writing highly asynchronous node.js apps easier, and to that end adopted node.js's conventional callback style. Either would do, and if there's apetite for promise support then I'd be happy to integrate it somehow, with compiler switches or macros, whatever.
+
+We call them **Futures** in pogoscript because they're not promises, even though they serve the same purpose and have very similar semantics. Just so people don't get confused about such things.
 
 ## Implementation
 
