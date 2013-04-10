@@ -1,0 +1,33 @@
+Pogoscript's async operator makes light work of executing asynchronous IO calls in serial, e.g.:
+
+    user = user details! (name: 'bob')
+    user.email = 'bobs.new.email@example.com'
+    user.save!
+
+But you're more or less on your own if you want to run several asynchronous IO operations concurrently. Options have been to write your own asynchronous handlers, like [fork](https://github.com/featurist/pogoscript/blob/master/examples/fork.pogo) or some kind of [asynchronous `for each`](https://github.com/featurist/pogoscript/blob/master/examples/ls.pogo), or to use one of the well known asynchronous libraries available. But it could be better.
+
+So we introduce the future operator, `?`, which, like the async operator `!` can be applied to any function or method call that follows the asynchronous calling convention. But unlike the `!` operator, the `?` operator initiates the asynchronous IO operation but doesn't wait for it, and instead returns a future (like a [promise](http://wiki.commonjs.org/wiki/Promises/A), but see below). The future can be stored for later, and can yield a result later when useful, again, using the `!` operator.
+
+Here's an example, you want to download two URLs concurrently:
+
+    first url = 'http://example.com/1'
+    second url = 'http://example.com/2'
+
+    first future response = http.get? (first url)
+    second future response = http.get? (second url)
+
+    first response = first future response!
+    second response = second future response!
+
+The HTTP requests can be started with the `http.get?`, but it's not until you actually yield to the future with `... future response!` that the program actually waits for the responses to come back. This gives your program time to do other things, like further processing or launching other IO requests. But let's say you have _lots_ of web pages you want to download:
+
+    urls = [...]
+    future pages = [http.get? (url), where: url <- urls]
+    pages = [future page!, where: future page <- future pages]
+
+Which could be shortened to:
+
+    urls = [...]
+    pages = [future!, where: url <- urls, future = http.get? (url)]
+
+Pretty tidy!
