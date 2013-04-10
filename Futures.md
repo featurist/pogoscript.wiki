@@ -31,3 +31,45 @@ Which could be shortened to:
     pages = [future!, where: url <- urls, future = http.get? (url)]
 
 Pretty tidy!
+
+## Promises
+
+So why not common js promises? There is no good reason not to use promises, they're a powerful and elegant solution for asynchronous IO in regular JS code. But pogoscript is more than that so we don't need them, the `!` and `?` operators do just about all that promises do and make it all easier. But why not use them under the hood? Well again, no good reason. Pogoscript was originally designed to make writing highly asynchronous node.js apps easier, and to that end adopted node.js's conventional callback style. Either would do, and if there's apetite for promise support then I'd be happy to integrate it somehow, with compiler switches or macros, whatever.
+
+## Implementation
+
+Invoking a future in pogoscript
+
+    http.get? (url)
+
+Should compile to something like this:
+
+    future (function (callback) { http.get (url, callback); });
+
+Where `future` is defined like this:
+
+    function future (action) {
+        var operationComplete = false;
+        var operationError, operationResult;
+        var futureCallbacks = [];
+
+        function callback (error, result) {
+            operationComplete = true;
+            operationError = error;
+            operationResult = result;
+
+            for (var n = 0; n < futureCallbacks.length; n++) {
+                futureCallbacks[n](operationError, operationResult);
+            }
+        }
+
+        action(callback);
+
+        return function (callback) {
+            if (operationComplete) {
+                callback(operationError, operationResult);
+            } else {
+                futureCallbacks.push(callback);
+            }
+        };
+    }
