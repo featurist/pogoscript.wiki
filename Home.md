@@ -4,6 +4,7 @@
 * [[Async Calls]]
 * [[Async Rules]]
 * [[Operators]]
+* [[Futures]]
 
 ## Rationale
 
@@ -20,7 +21,6 @@
 * [[Macros]]
 * [[Definitions and Assignments]]
 * [[Member Accessor Operators]]
-* [[Futures]]
 
 ## Experiments
 
