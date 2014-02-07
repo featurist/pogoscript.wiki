@@ -5,6 +5,12 @@ But it gets ugly pretty quick, so Pogoscript should introduce an operator for ca
     fs.read file ('afile.txt', 'utf-8') @(err, contents)
         console.log (contents)
 
+Or in JavaScript:
+
+    fs.readFile('afile.txt', 'utf-8', function (err, contents) {
+        console.log(contents);
+    });
+
 Whereas with the `!` operator it would look like this:
 
     contents = fs.read file! ('afile.txt', 'utf-8')
