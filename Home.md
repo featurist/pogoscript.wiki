@@ -1,7 +1,6 @@
 ## Reference
 
 * [[Requiring PogoScripts]]
-* [[Async Calls]]
 * [[Operators]]
 * [[Futures]]
 
